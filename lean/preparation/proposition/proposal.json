@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(f_{m,n})_{m,n\\ge 0}$ be the array specified by $f_{n,0}=f_{0,n}=n^n$ for every $n\\ge 0$, with $0^0=1$.",
+      "id": "self-power-borders",
+      "lean_fragment": "def powerBorderDelannoy : ℕ → ℕ → ℕ\n  | 0, n => n ^ n\n  | m + 1, 0 => (m + 1) ^ (m + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All three recurrence weights are $1$, so for every $m,n\\ge 0$,\n$$f_{m+1,n+1}=f_{m,n+1}+f_{m+1,n}+f_{m,n}.$$",
+      "id": "unit-weight-recurrence",
+      "lean_fragment": "  | m + 1, n + 1 =>\n      powerBorderDelannoy m (n + 1) + powerBorderDelannoy (m + 1) n +\n        powerBorderDelannoy m n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{n\\to\\infty}\\left(\\frac{f_{n+1,n+1}}{f_{n,n}}-e\\left(n+\\tfrac12\\right)\\right)=0.$$",
+      "id": "diagonal-ratio-and-shift",
+      "lean_fragment": "      (powerBorderDelannoy (n + 1) (n + 1) : ℝ) / (powerBorderDelannoy n n : ℝ) -\n        Real.exp 1 * ((n : ℝ) + 1 / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $e=\\exp(1)$, the ratio is taken in $\\mathbb{R}$, and $n$ tends to infinity through the nonnegative integers.",
+      "id": "additive-limit",
+      "lean_fragment": "  Filter.Tendsto\n    (fun n : ℕ =>\n      (powerBorderDelannoy (n + 1) (n + 1) : ℝ) / (powerBorderDelannoy n n : ℝ) -\n        Real.exp 1 * ((n : ℝ) + 1 / 2))\n    Filter.atTop (𝓝 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f7e0d68ea2891652f0c45447c1702b7794fdad2a",
+  "reading": {
+    "en": {
+      "contribution": "This target states the full real additive-error limit for the uniquely defined two-dimensional unit-weight recurrence with self-power borders.",
+      "credit": "José María Grau, Antonio M. Oller-Marcén and Juan Luis Varona pose the conjecture in §6 of arXiv:2501.09726v2. The later TrureTuring proof is credited to the pinned PowerBorderGrowth.result declaration.",
+      "motivation": "The conjectured ratio grows linearly, and the vanishing additive error determines the constant correction e/2 after subtraction of en.",
+      "statement": "Prove that the array defined below satisfies\n$$\\lim_{n\\to\\infty}\\left(\\frac{f_{n+1,n+1}}{f_{n,n}}-e\\left(n+\\tfrac12\\right)\\right)=0.$$\nHere $e=\\exp(1)$, the ratio is taken in $\\mathbb{R}$, and $n$ tends to infinity through the nonnegative integers.",
+      "title": "Diagonal-ratio conjecture for Delannoy numbers with self-power borders"
+    },
+    "zh": {
+      "contribution": "此 Lean 目标以自然数递推定义两个坐标轴均为自幂、三个权重均为一的数组，并表达对角项实数比值的完整加性极限。",
+      "credit": "原猜想由 José María Grau、Antonio M. Oller-Marcén 与 Juan Luis Varona 在 arXiv:2501.09726v2 第 6 节提出。后续形式化解答归功于固定提交中的 TrureTuring 定理 result。",
+      "motivation": "相邻对角项的比值随指标线性增长。加性误差趋于零给出了减去线性项 en 后的常数修正 e/2。",
+      "statement": "证明下述数组满足\n$$\\lim_{n\\to\\infty}\\left(\\frac{f_{n+1,n+1}}{f_{n,n}}-e\\left(n+\\tfrac12\\right)\\right)=0.$$\n其中 $e=\\exp(1)$，比值在 $\\mathbb{R}$ 中计算，$n$ 沿非负整数趋于无穷。",
+      "title": "自幂边界德拉诺数的对角项比值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-062433-1EF1-SelfPowerBorderDelannoyDiagonalRatio",
+  "review_scope": {
+    "boundary_cases": "The axes agree at 0^0=1. The solution at the first interior point is f(1,1)=3, so the first error sample is also defined as a real number.",
+    "correspondence": {
+      "conclusion": "The real quotient of successive diagonal entries minus exp(1) times n+1/2 tends to zero as n tends to infinity through the naturals.",
+      "correspondence": "Shifting the interior recurrence to (m+1,n+1) gives the defining successor clause. The explicit meaning of ≈ gives Tendsto of the real difference from atTop to the neighborhood of zero.",
+      "definitions": "The natural function gives n^n on the two axes and sums the three adjacent predecessors inside the quadrant. Both entries are cast to the reals for the diagonal ratio.",
+      "hypotheses": "The paper fixes equal self-power borders and α=β=γ=1. The Lean definition fixes precisely those choices and the limit has no additional premise.",
+      "reviewer": "site-review-QSGHZuiBl9j8kbM-0peR0kC4Zwjt28I9nY-9lEUoKkc",
+      "scope": "This target covers the full self-power ratio conjecture in §6. The same paragraph separately states the factorial-border conjecture and asserts P-recursivity.",
+      "source_statement": "arXiv:2501.09726v2 §6, p. 18, final paragraph before References gives the self-power conjecture with OEIS A346385. The opening of §6 provides the recurrence and footnote 2 on p. 2 provides the zero-power convention."
+    },
+    "dependencies": "The target uses only its own natural-number recursive array and Mathlib's real exponential, casts and topology from Mathlib.Analysis.SpecialFunctions.Exp. The later proof imports a pinned TrureTuring declaration.",
+    "domains": "The input indices and array entries are natural numbers. The quotient, its linear term with half-shift, the error, and the value of the limit are real numbers.",
+    "nonvacuity": "The recurrence decreases the sum of indices. The two positive borders give every interior entry positive by induction, so every real denominator is nonzero.",
+    "preparer": "site-publication-f7e0d68ea2891652f0c45447c1702b7794fdad2a",
+    "reviewer": "site-review-QSGHZuiBl9j8kbM-0peR0kC4Zwjt28I9nY-9lEUoKkc",
+    "source_sha256": "564dc3a73a927b615c044634755a032b6c9ded54c871644af705779b49f0c283",
+    "target_digest": "bad1ee4fea615c09c52c4dd1d1699c45bec6cbe70349e2270864f543c49ee726"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José María Grau",
+      "Antonio M. Oller-Marcén",
+      "Juan Luis Varona"
+    ],
+    "locator": "§6, Further work, p. 18, final paragraph before References. The sentence beginning “The same phenomenon happens if” states the self-power-border conjecture and cites OEIS A346385. The preceding sentence defines the additive meaning of ≈.",
+    "path": "README.md",
+    "prior_credit": "The conjecture is by José María Grau, Antonio M. Oller-Marcén and Juan Luis Varona. The TrureTuring project supplies a complete Lean proof in D5.S3.Combinatorics.Delannoy.GrauOllerMarcenVaronaPowerBorderGrowth.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "f7e0d68ea2891652f0c45447c1702b7794fdad2a",
+    "sha256": "564dc3a73a927b615c044634755a032b6c9ded54c871644af705779b49f0c283"
+  },
+  "source_digest": "564dc3a73a927b615c044634755a032b6c9ded54c871644af705779b49f0c283",
+  "sources": {
+    "README.md": {
+      "sha256": "564dc3a73a927b615c044634755a032b6c9ded54c871644af705779b49f0c283"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Exp\n\n/-- The unit-weight Delannoy array with self-power values on both axes. -/\ndef powerBorderDelannoy : ℕ → ℕ → ℕ\n  | 0, n => n ^ n\n  | m + 1, 0 => (m + 1) ^ (m + 1)\n  | m + 1, n + 1 =>\n      powerBorderDelannoy m (n + 1) + powerBorderDelannoy (m + 1) n +\n        powerBorderDelannoy m n\n\nopen scoped Topology in\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ =>\n      (powerBorderDelannoy (n + 1) (n + 1) : ℝ) / (powerBorderDelannoy n n : ℝ) -\n        Real.exp 1 * ((n : ℝ) + 1 / 2))\n    Filter.atTop (𝓝 0)\n",
+    "state": "preparing",
+    "target_digest": "bad1ee4fea615c09c52c4dd1d1699c45bec6cbe70349e2270864f543c49ee726"
+  },
+  "target_id": "proposition"
+}
