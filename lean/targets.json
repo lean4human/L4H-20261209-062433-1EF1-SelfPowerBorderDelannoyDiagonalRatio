@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-062433-1EF1-SelfPowerBorderDelannoyDiagonalRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the array defined below satisfies\n$$\\lim_{n\\to\\infty}\\left(\\frac{f_{n+1,n+1}}{f_{n,n}}-e\\left(n+\\tfrac12\\right)\\right)=0.$$\nHere $e=\\exp(1)$, the ratio is taken in $\\mathbb{R}$, and $n$ tends to infinity through the nonnegative integers.",
+          "title": "Diagonal-ratio conjecture for Delannoy numbers with self-power borders",
+          "value": "The limit determines the constant correction $e/2$ after subtracting the linear term $en$ from the consecutive diagonal ratios."
+        },
+        "zh": {
+          "statement": "证明下述数组满足\n$$\\lim_{n\\to\\infty}\\left(\\frac{f_{n+1,n+1}}{f_{n,n}}-e\\left(n+\\tfrac12\\right)\\right)=0.$$\n其中 $e=\\exp(1)$，比值在 $\\mathbb{R}$ 中计算，$n$ 沿非负整数趋于无穷。",
+          "title": "自幂边界德拉诺数的对角项比值猜想",
+          "value": "该极限确定了相邻对角项之比减去线性项 $en$ 后趋于常数 $e/2$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José María Grau",
+          "Antonio M. Oller-Marcén",
+          "Juan Luis Varona"
+        ],
+        "locator": "§6, Further work, p. 18, final paragraph before References. The sentence beginning “The same phenomenon happens if” states the self-power-border conjecture and cites OEIS A346385. The preceding sentence defines the additive meaning of ≈.",
+        "path": "README.md",
+        "prior_credit": "The conjecture is by José María Grau, Antonio M. Oller-Marcén and Juan Luis Varona. The TrureTuring project supplies a complete Lean proof in D5.S3.Combinatorics.Delannoy.GrauOllerMarcenVaronaPowerBorderGrowth.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "f7e0d68ea2891652f0c45447c1702b7794fdad2a",
+        "sha256": "564dc3a73a927b615c044634755a032b6c9ded54c871644af705779b49f0c283"
+      },
+      "state": "preparing",
+      "target_digest": "bad1ee4fea615c09c52c4dd1d1699c45bec6cbe70349e2270864f543c49ee726"
+    }
+  }
 }
