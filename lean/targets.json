@@ -24,6 +24,30 @@
           "value": "该极限确定了相邻对角项之比减去线性项 $en$ 后趋于常数 $e/2$。"
         }
       },
+      "review": {
+        "boundary_cases": "The axes agree at 0^0=1. The solution at the first interior point is f(1,1)=3, so the first error sample is also defined as a real number.",
+        "correspondence": {
+          "conclusion": "The real quotient of successive diagonal entries minus exp(1) times n+1/2 tends to zero as n tends to infinity through the naturals.",
+          "correspondence": "Shifting the interior recurrence to (m+1,n+1) gives the defining successor clause. The explicit meaning of ≈ gives Tendsto of the real difference from atTop to the neighborhood of zero.",
+          "definitions": "The natural function gives n^n on the two axes and sums the three adjacent predecessors inside the quadrant. Both entries are cast to the reals for the diagonal ratio.",
+          "hypotheses": "The paper fixes equal self-power borders and α=β=γ=1. The Lean definition fixes precisely those choices and the limit has no additional premise.",
+          "reviewer": "site-review-QSGHZuiBl9j8kbM-0peR0kC4Zwjt28I9nY-9lEUoKkc",
+          "scope": "This target covers the full self-power ratio conjecture in §6. The same paragraph separately states the factorial-border conjecture and asserts P-recursivity.",
+          "source_statement": "arXiv:2501.09726v2 §6, p. 18, final paragraph before References gives the self-power conjecture with OEIS A346385. The opening of §6 provides the recurrence and footnote 2 on p. 2 provides the zero-power convention."
+        },
+        "dependencies": "The target uses only its own natural-number recursive array and Mathlib's real exponential, casts and topology from Mathlib.Analysis.SpecialFunctions.Exp. The later proof imports a pinned TrureTuring declaration.",
+        "domains": "The input indices and array entries are natural numbers. The quotient, its linear term with half-shift, the error, and the value of the limit are real numbers.",
+        "evidence": {
+          "audit_sha256": "54ac341c7c586049ea2e6c9a32289c29c8e484bac9e1c4716c18211cce2cc5bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "15fe60129ec6bb5b3a5ac24daefdf587bc420b60f2bf1f73d9947fce4cc8763c"
+        },
+        "nonvacuity": "The recurrence decreases the sum of indices. The two positive borders give every interior entry positive by induction, so every real denominator is nonzero.",
+        "preparer": "site-publication-f7e0d68ea2891652f0c45447c1702b7794fdad2a",
+        "reviewer": "site-review-QSGHZuiBl9j8kbM-0peR0kC4Zwjt28I9nY-9lEUoKkc",
+        "source_sha256": "564dc3a73a927b615c044634755a032b6c9ded54c871644af705779b49f0c283",
+        "target_digest": "bad1ee4fea615c09c52c4dd1d1699c45bec6cbe70349e2270864f543c49ee726"
+      },
       "source": {
         "authors": [
           "José María Grau",
@@ -36,7 +60,7 @@
         "revision": "f7e0d68ea2891652f0c45447c1702b7794fdad2a",
         "sha256": "564dc3a73a927b615c044634755a032b6c9ded54c871644af705779b49f0c283"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bad1ee4fea615c09c52c4dd1d1699c45bec6cbe70349e2270864f543c49ee726"
     }
   }
